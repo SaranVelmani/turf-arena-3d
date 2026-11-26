@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Floodlit Arena — Box Cricket &amp; Football Turf</title>
+  <meta name="description" content="A scroll-driven 3D tour of a floodlit turf: box cricket, 5- and 7-a-side football, facilities and hourly slot booking. Concept site by Saran Velmani." />
+  <meta name="theme-color" content="#05070c" />
+  <meta property="og:title" content="Floodlit Arena — Box Cricket &amp; Football Turf" />
+  <meta property="og:description" content="Scroll through a floodlit turf in 3D and pick your slot." />
+  <script>
+    // apply saved theme/language before first paint (no flash)
+    (function () {
+      var t, l;
+      try { t = localStorage.getItem('fl-theme'); l = localStorage.getItem('fl-lang'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.dataset.theme = t;
+      document.documentElement.lang = l === 'ta' ? 'ta' : 'en';
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='6' y='10' width='52' height='44' rx='6' fill='%232b7d36'/><circle cx='32' cy='32' r='9' fill='none' stroke='white' stroke-width='3'/><path d='M32 10v44' stroke='white' stroke-width='3'/><circle cx='52' cy='12' r='8' fill='%23c6ff3d'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Tamil:wght@400..900&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <div id="loader">
+    <div class="loader-in">
+      <span class="mono" data-i18n="loader">Switching on the floodlights</span>
+      <strong>FLOOD<em>LIT</em></strong>
+      <div class="bar"><i></i></div>
+    </div>
+  </div>
+
+  <div class="progress"><i id="progress"></i></div>
+
+  <header class="nav">
+    <a class="logo" href="#" data-go="0"><span class="lamp"></span><span>FLOOD<em>LIT</em></span></a>
+    <nav>
+      <a href="#cricket" data-go="1"><b>01</b><span data-i18n="nav1">Cricket</span></a>
+      <a href="#football" data-go="2"><b>02</b><span data-i18n="nav2">Football</span></a>
+      <a href="#facilities" data-go="3"><b>03</b><span data-i18n="nav3">Facilities</span></a>
+      <a href="#slots" data-go="4"><b>04</b><span data-i18n="nav4">Slots</span></a>
+    </nav>
+    <div class="nav-right">
+      <button class="tog lang" id="langToggle" type="button" aria-label="Switch language">தமிழ்</button>
+      <button class="tog" id="themeToggle" type="button" aria-label="Toggle day or night mode">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      </button>
+      <a class="btn small" href="#slots" data-go="4" data-i18n="navBook">Book a slot</a>
+    </div>
+  </header>
+
+  <aside class="hud" aria-hidden="true">
+    <div class="cell"><span data-i18n="hRuns">RUNS</span><strong id="runs">0/0</strong></div>
+    <div class="cell"><span data-i18n="hGoals">GOALS</span><strong id="goals">0</strong></div>
+    <div class="cell"><span data-i18n="hTime">LOCAL TIME</span><strong id="clock">--:--</strong></div>
+  </aside>
+
+  <main id="stages">
+    <!-- 0 HERO -->
+    <section class="stage hero" data-stage id="top">
+      <div class="hero-copy">
+        <p class="eyebrow reveal-intro"><span class="dot"></span><span data-i18n="eyebrow">Box cricket · 5 &amp; 7-a-side football · Open till 2 AM</span></p>
+        <h1 class="reveal-intro" data-i18n="h1a">Play under<br/><span class="outline">the lights.</span></h1>
+        <h1 class="reveal-intro accent-line" data-i18n="h1b">Long after sunset.</h1>
+        <p class="lede reveal-intro" data-i18n="lede">A fully netted, floodlit turf for box cricket and 5- and 7-a-side football. Book by the hour, bring your squad — we'll keep the lights on.</p>
+        <div class="row reveal-intro">
+          <a class="btn" href="#slots" data-scroll-to="#slots" data-i18n="ctaBook">Book a slot</a>
+          <a class="btn ghost" href="#cricket" data-scroll-to="#cricket" data-i18n="ctaStart">Take the tour ↓</a>
+        </div>
+      </div>
+      <div class="scroll-cue reveal-intro"><span></span><em style="font-style:normal" data-i18n="cue">Scroll to kick off</em></div>
+    </section>
+
+    <!-- 1 CRICKET -->
+    <section class="stage s-tall" data-stage id="cricket">
+      <div class="panel right">
+        <p class="kicker reveal"><b>01</b><span data-i18n="k1">Box cricket</span></p>
+        <h2 class="reveal" data-i18n="h2_1">Bowled.<br/>Middle stump.</h2>
+        <p class="reveal" data-i18n="p1">A 22-yard synthetic strip, rebound-safe nets on every side and over the top, and proper creases. Tennis-ball and leather-ball slots both welcome.</p>
+        <ul class="specs reveal">
+          <li><span data-i18n="s1a">Strip length (yards)</span><strong data-count="22">0</strong></li>
+          <li><span data-i18n="s1b">Floodlight (lux)</span><strong data-count="1200">0</strong></li>
+          <li><span data-i18n="s1c">Net height (ft)</span><strong data-count="40">0</strong></li>
+        </ul>
+        <p class="tagline mono reveal" data-i18n="tag1">▸ Bats, stumps and balls included</p>
+      </div>
+    </section>
+
+    <!-- 2 FOOTBALL -->
+    <section class="stage s-tall" data-stage id="football">
+      <div class="panel left">
+        <p class="kicker reveal"><b>02</b><span data-i18n="k2">Football</span></p>
+        <h2 class="reveal" data-i18n="h2_2">Curl it into<br/>the top corner.</h2>
+        <p class="reveal" data-i18n="p2">50 mm FIFA-grade artificial grass over a shock pad, goals that come out for 5-a-side and 7-a-side, and markings that change with the sport.</p>
+        <div class="chips reveal">
+          <span data-i18n="c1">5-a-side</span><span data-i18n="c2">7-a-side</span><span data-i18n="c3">Shock pad</span><span data-i18n="c4">Bibs &amp; balls</span><span data-i18n="c5">Referee on request</span><span data-i18n="c6">Weekend leagues</span>
+        </div>
+        <ul class="specs reveal">
+          <li><span data-i18n="s2a">Turf pile (mm)</span><strong data-count="50">0</strong></li>
+          <li><span data-i18n="s2b">Players on pitch</span><strong data-count="14">0</strong></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3 FACILITIES -->
+    <section class="stage s-tall" data-stage id="facilities">
+      <div class="panel right">
+        <p class="kicker reveal"><b>03</b><span data-i18n="k3">Facilities</span></p>
+        <h2 class="reveal" data-i18n="h2_3">Everything<br/>except the trophy.</h2>
+        <p class="reveal" data-i18n="p3">Showers and lockers to change in, a café for chai after the match, and secure parking so you don't have to worry about your car while you play.</p>
+        <ol class="fac reveal">
+          <li><b>1</b><div><strong data-i18n="f1">Changing rooms</strong><span data-i18n="f1d">Hot showers · lockers · first aid</span></div></li>
+          <li><b>2</b><div><strong data-i18n="f2">Café</strong><span data-i18n="f2d">Chai, juices, snacks · open till close</span></div></li>
+          <li><b>3</b><div><strong data-i18n="f3">Parking</strong><span data-i18n="f3d">40 cars · 120 bikes · CCTV</span></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 4 SLOTS -->
+    <section class="stage s-tall slots-stage" data-stage id="slots">
+      <div class="panel wide">
+        <p class="kicker reveal"><b>04</b><span data-i18n="k4">Slots &amp; pricing</span></p>
+        <h2 class="reveal" data-i18n="h2_4">Pick your hour.</h2>
+        <div class="picker reveal">
+          <div class="sport" role="group" data-i18n-aria="sportAria" aria-label="Sport">
+            <button type="button" class="on" data-sport="0" data-i18n="sCricket">Box cricket</button>
+            <button type="button" data-sport="1" data-i18n="sFootball">Football</button>
+          </div>
+          <div class="days" id="days" role="group"></div>
+          <div class="grid" id="slotGrid" role="group"></div>
+          <div class="legend mono">
+            <span><i class="lg l-day"></i><span data-i18n="lgDay">Day</span></span>
+            <span><i class="lg l-night"></i><span data-i18n="lgNight">Night (6 PM+)</span></span>
+            <span><i class="lg l-booked"></i><span data-i18n="lgBooked">Booked</span></span>
+            <span><i class="lg l-sel"></i><span data-i18n="lgSel">Your pick</span></span>
+          </div>
+        </div>
+        <div class="rates reveal">
+          <div><span data-i18n="r1">Weekday · day</span><b>₹900</b></div>
+          <div><span data-i18n="r2">Weekday · night</span><b>₹1,200</b></div>
+          <div><span data-i18n="r3">Weekend · day</span><b>₹1,100</b></div>
+          <div><span data-i18n="r4">Weekend · night</span><b>₹1,400</b></div>
+        </div>
+        <p class="per mono dim" data-i18n="per">Per hour, for the whole team · sample prices</p>
+      </div>
+    </section>
+
+    <!-- 5 BOOK -->
+    <section class="stage s-mid book" data-stage id="book">
+      <div class="panel wide">
+        <p class="kicker reveal"><b>05</b><span data-i18n="k5">Book</span></p>
+        <h2 class="reveal" data-i18n="h2_5">Lights on.<br/>Squad up.</h2>
+        <div class="summary reveal">
+          <span class="mono dim" data-i18n="yourSlot">Your slot</span>
+          <strong id="sumText">—</strong>
+          <b id="sumPrice" class="mono">₹0</b>
+        </div>
+        <form class="book-form reveal" id="bookForm">
+          <input required name="name" placeholder="Your name" data-i18n-ph="fName" autocomplete="name" />
+          <input required name="team" placeholder="Team name" data-i18n-ph="fTeam" />
+          <select name="format" data-i18n-aria="fFormat" aria-label="Format">
+            <option data-i18n="o1">Box cricket · 6 v 6</option><option data-i18n="o2">Box cricket · 8 v 8</option><option data-i18n="o3">Football · 5-a-side</option><option data-i18n="o4">Football · 7-a-side</option>
+          </select>
+          <button class="btn" type="submit" data-i18n="fSubmit">Hold my slot</button>
+        </form>
+        <p class="toast mono" id="toast" role="status"></p>
+      </div>
+      <footer class="foot">
+        <span class="mono dim" data-i18n="foot1">Concept site · procedural 3D in Three.js · GSAP ScrollTrigger</span>
+        <a class="mono" href="https://saranvelmani.vercel.app" target="_blank" rel="noopener" data-i18n="foot2">Design &amp; code — Saran Velmani ↗</a>
+      </footer>
+    </section>
+  </main>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
